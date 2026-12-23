@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S R C L.dd — Saturn Roblox Cheating Library</title>
+<style>
+  /* 
+   * DESIGN SYSTEM:
+   * - Theme: Mint Green / Dark Slate
+   * - Spacing: 8px grid system
+   * - Typography: System fonts, strict alignment
+   * - Icons: Inline SVG (Line style) - NO EMOJIS
+   */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --bg-base: #0f1419;
+    --bg-surface: #1a2026;
+    --bg-elevated: #232b33;
+    
+    --border-subtle: #2d3740;
+    --border-focus: #6ee7b7;
+    
+    --text-primary: #f0fdf4;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --accent-mint: #6ee7b7;
+    --accent-mint-dim: rgba(110, 231, 183, 0.1);
+    --accent-mint-hover: #34d399;
+    
+    --badge-purple-bg: rgba(168, 85, 247, 0.1);
+    --badge-purple-text: #c084fc;
+    --badge-green-bg: rgba(110, 231, 183, 0.1);
+    --badge-green-text: #6ee7b7;
+    --badge-gray-bg: rgba(148, 163, 184, 0.1);
+    --badge-gray-text: #94a3b8;
+    --badge-cyan-bg: rgba(34, 211, 238, 0.1);
+    --badge-cyan-text: #22d3ee;
+    --badge-yellow-bg: rgba(250, 204, 21, 0.1);
+    --badge-yellow-text: #facc15;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* --- Header --- */
+  header {
+    padding: 32px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+  }
+
+  .logo-fallback {
+    width: 40px;
+    height: 40px;
+    color: var(--accent-mint);
+    display: none;
+  }
+
+  .brand-text h1 {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  .brand-text .subtitle {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Language Toggle */
+  .lang-toggle {
+    display: flex;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 2px;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--bg-elevated);
+    color: var(--accent-mint);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  /* Community Banner */
+  .community-banner {
+    background: linear-gradient(90deg, var(--bg-surface), var(--bg-elevated));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .community-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .community-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--accent-mint);
+  }
+
+  .community-btn {
+    background: var(--accent-mint);
+    color: var(--bg-base);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: opacity 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .community-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* --- Controls --- */
+  .controls {
+    max-width: 1280px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .search-container {
+    position: relative;
+    width: 100%;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  #search {
+    width: 100%;
+    padding: 12px 16px 12px 48px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  #search:focus {
+    border-color: var(--accent-mint);
+    background: var(--bg-elevated);
+  }
+
+  #search::placeholder { color: var(--text-muted); }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .filter-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 6px 16px;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--text-muted);
+    color: var(--text-primary);
+  }
+
+  .filter-btn.active {
+    background: var(--accent-mint-dim);
+    color: var(--accent-mint);
+    border-color: var(--accent-mint);
+  }
+
+  /* Toggle Switch Style for Saturn Group */
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+  }
+
+  .toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    transition: .3s;
+    border-radius: 24px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--text-muted);
+    transition: .3s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: var(--accent-mint-dim);
+    border-color: var(--accent-mint);
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(20px);
+    background-color: var(--accent-mint);
+  }
+
+  .saturn-filter-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    width: fit-content;
+  }
+
+  .saturn-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* --- Grid --- */
+  .grid {
+    max-width: 1280px;
+    margin: 40px auto;
+    padding: 0 24px 64px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 80px 24px;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .empty-icon {
+    width: 48px;
+    height: 48px;
+    opacity: 0.5;
+  }
+
+  /* --- Card --- */
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-mint);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .card-img-wrapper {
+    width: 100%;
+    height: 140px;
+    background: var(--bg-elevated);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  
+  .card:hover .card-img { opacity: 1; }
+
+  .card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-word;
+    line-height: 1.4;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+  }
+
+  .badge.type-obfuscated { background: var(--badge-purple-bg); color: var(--badge-purple-text); border-color: rgba(168,85,247,0.2); }
+  .badge.type-opensource { background: var(--badge-green-bg); color: var(--badge-green-text); border-color: rgba(110,231,183,0.2); }
+  .badge.type-unverified { background: var(--badge-gray-bg); color: var(--badge-gray-text); border-color: rgba(148,163,184,0.2); }
+  
+  .badge.key-keyless { background: var(--badge-cyan-bg); color: var(--badge-cyan-text); border-color: rgba(34,211,238,0.2); }
+  .badge.key-required { background: var(--badge-cyan-bg); color: var(--badge-cyan-text); border-color: rgba(34,211,238,0.4); filter: brightness(1.1); }
+  .badge.key-unknown { background: var(--badge-gray-bg); color: var(--badge-gray-text); border-color: rgba(148,163,184,0.2); }
+
+  .badge.saturn-official { 
+    background: var(--badge-yellow-bg); 
+    color: var(--badge-yellow-text); 
+    border-color: rgba(250,204,21,0.2); 
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Logo image inside badge */
+  .badge-logo {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    border-radius: 2px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    padding: 2px 8px;
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+  }
+
+  .code-preview {
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    position: relative;
+  }
+  
+  .code-preview::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    background: linear-gradient(to right, transparent, var(--bg-base));
+    pointer-events: none;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .copy-btn {
+    width: 100%;
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--accent-mint);
+    border: 1px solid var(--accent-mint);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .copy-btn:hover {
+    background: var(--accent-mint);
+    color: var(--bg-base);
+  }
+
+  .copy-btn:active {
+    transform: scale(0.98);
+  }
+
+  .copy-btn.copied {
+    background: var(--accent-mint);
+    color: var(--bg-base);
+    border-color: var(--accent-mint);
+  }
+
+  .error-box {
+    max-width: 600px;
+    margin: 64px auto;
+    padding: 32px;
+    background: var(--bg-surface);
+    border: 1px solid #ef4444;
+    border-radius: var(--radius-lg);
+    color: #fca5a5;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .error-box code {
+    background: var(--bg-base);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    color: #f87171;
+  }
+
+  @media (max-width: 640px) {
+    .header-top { flex-direction: column; align-items: flex-start; }
+    .header-actions { width: 100%; justify-content: space-between; }
+    .community-banner { flex-direction: column; align-items: flex-start; text-align: left; }
+    .community-btn { width: 100%; justify-content: center; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand-area">
+      <!-- Logo: Tries to load logo.png, falls back to SVG -->
+      <img src="logo.png" alt="Logo" class="logo-img" id="site-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+      <svg id="logo-fallback" class="logo-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8"></circle>
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+        <path d="M2 12h20"></path>
+      </svg>
+      
+      <div class="brand-text">
+        <h1>S R C L.dd</h1>
+        <p class="subtitle">Saturn Roblox Cheating Library</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="community-banner">
+    <div class="community-text">
+      <svg class="community-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <span data-i18n="communityText">私たちのコミュニティをもっと知ろう！</span>
+    </div>
+    <a href="https://saturngroup02.github.io/Official-Pages/" target="_blank" rel="noopener noreferrer" class="community-btn">
+      <span data-i18n="communityBtn">サイトへアクセスする</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <line x1="10" y1="14" x2="21" y2="3"></line>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-container">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <input type="search" id="search" placeholder="検索... (タグ・スクリプト名)" data-i18n-placeholder="searchPlaceholder">
+  </div>
+
+  <div class="filter-group">
+    <div class="filter-header">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+      </svg>
+      <span data-i18n="filterType">種類</span>
+    </div>
+    <div class="filter-row" data-axis="type">
+      <button class="filter-btn active" data-value="All" data-i18n="all">All</button>
+      <button class="filter-btn" data-value="難読化" data-i18n="obfuscated">難読化</button>
+      <button class="filter-btn" data-value="オープンソースコード" data-i18n="opensource">オープンソース</button>
+      <button class="filter-btn" data-value="未確認" data-i18n="unverified">未確認</button>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <div class="filter-header">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+      </svg>
+      <span data-i18n="filterKey">キー</span>
+    </div>
+    <div class="filter-row" data-axis="key">
+      <button class="filter-btn active" data-value="All" data-i18n="all">All</button>
+      <button class="filter-btn" data-value="キーレス" data-i18n="keyless">キーレス</button>
+      <button class="filter-btn" data-value="キーあり" data-i18n="keyRequired">キーあり</button>
+      <button class="filter-btn" data-value="未確認" data-i18n="unknown">未確認</button>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <div class="filter-header">
+      <!-- Saturn Icon for Header: Uses logo.png -->
+      <img src="logo.png" alt="Saturn" class="badge-logo" style="width:16px; height:16px;" onerror="this.style.display='none'">
+      <span data-i18n="filterSaturn">土星グループ公式</span>
+    </div>
+    <!-- Simplified Toggle for Saturn Group Official -->
+    <div class="saturn-filter-container">
+      <label class="toggle-switch">
+        <input type="checkbox" id="saturn-toggle">
+        <span class="slider"></span>
+      </label>
+      <span class="saturn-label" data-i18n="saturnToggleLabel">土星グループ公式のみ表示</span>
+    </div>
+  </div>
+</div>
+
+<div id="grid" class="grid"></div>
+
+<script>
+/* ============================================================
+   🌐 I18N (Internationalization)
+   ============================================================ */
+const I18N = {
+  ja: {
+    searchPlaceholder: "検索... (タグ・スクリプト名)",
+    communityText: "私たちのコミュニティをもっと知ろう！",
+    communityBtn: "サイトへアクセスする",
+    filterType: "種類",
+    filterKey: "キー",
+    filterSaturn: "土星グループ公式",
+    saturnToggleLabel: "土星グループ公式のみ表示",
+    all: "すべて",
+    obfuscated: "難読化",
+    opensource: "オープンソース",
+    unverified: "未確認",
+    keyless: "キーレス",
+    keyRequired: "キーあり",
+    unknown: "不明",
+    official: "土星グループ公式",
+    loading: "ライブラリを読み込み中...",
+    noJson: "JSONファイルが見つかりません。",
+    noResults: "該当するスクリプトがありません。",
+    copy: "コピー",
+    copied: "コピー済み",
+    configError: "設定が必要です。ソースコードの CONFIG を更新してください。",
+    loadError: "読み込みエラー"
+  },
+  en: {
+    searchPlaceholder: "Search scripts or tags...",
+    communityText: "Learn more about our community!",
+    communityBtn: "Visit Website",
+    filterType: "Type",
+    filterKey: "Key Status",
+    filterSaturn: "Saturn Group Official",
+    saturnToggleLabel: "Show Saturn Group Official Only",
+    all: "All",
+    obfuscated: "Obfuscated",
+    opensource: "Open Source",
+    unverified: "Unverified",
+    keyless: "Keyless",
+    keyRequired: "Key Req",
+    unknown: "Unknown",
+    official: "Saturn Group Official",
+    loading: "Loading library index...",
+    noJson: "No JSON files found in repository root.",
+    noResults: "No scripts match your criteria.",
+    copy: "Copy Script",
+    copied: "Copied",
+    configError: "Configuration Required. Please update CONFIG in source code.",
+    loadError: "Load Failed"
+  }
+};
+
+let currentLang = 'ja';
+
+function t(key) {
+  return I18N[currentLang][key] || key;
+}
+
+function updateUIText() {
+  // Update static elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[currentLang][key]) {
+      el.textContent = I18N[currentLang][key];
+    }
+  });
+
+  // Update placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (I18N[currentLang][key]) {
+      el.placeholder = I18N[currentLang][key];
+    }
+  });
+
+  // Re-render grid to update dynamic text (buttons, messages)
+  render();
+}
+
+// Language Toggle Event
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLang = btn.dataset.lang;
+    document.documentElement.lang = currentLang;
+    updateUIText();
+  });
+});
+
+/* ============================================================
+   ⚙️ CONFIGURATION
+   ============================================================ */
+const CONFIG = {
+  owner:  "YOUR_GITHUB_USERNAME",
+  repo:   "YOUR_REPO_NAME",
+  branch: "main",
+  defaultImage: "null.png"
+};
+
+/* ============================================================
+   🔒 VALIDATION
+   ============================================================ */
+const LOADSTRING_PATTERN =
+  /^loadstring\s*\(\s*game:HttpGet\s*\(\s*["'][^"']+["']\s*\)\s*\)\s*\(\s*\)$/;
+
+function isValidCode(code) {
+  return typeof code === "string" && LOADSTRING_PATTERN.test(code.trim());
+}
+
+/* ============================================================
+   🧠 STATE
+   ============================================================ */
+let allScripts = [];
+let searchQuery = "";
+const filters = {
+  type:   "All",
+  key:    "All",
+  saturnOnly: false // Changed from string to boolean for toggle
+};
+
+/* ============================================================
+   📥 DATA LOADING
+   ============================================================ */
+async function loadScripts() {
+  const grid = document.getElementById("grid");
+
+  if (CONFIG.owner === "YOUR_GITHUB_USERNAME") {
+    grid.innerHTML = `
+      <div class="error-box">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#f87171">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div>
+          <strong>${t('configError')}</strong>
+        </div>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = `
+    <div class="empty-state">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="2" x2="12" y2="6"></line>
+        <line x1="12" y1="18" x2="12" y2="22"></line>
+        <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+        <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+        <line x1="2" y1="12" x2="6" y2="12"></line>
+        <line x1="18" y1="12" x2="22" y2="12"></line>
+        <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+        <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+      </svg>
+      <span>${t('loading')}</span>
+    </div>`;
+
+  try {
+    const apiUrl =
+      `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}` +
+      `/contents?ref=${CONFIG.branch}`;
+    const res = await fetch(apiUrl);
+    if (!res.ok) throw new Error(`API Error: ${res.status}`);
+
+    const files = await res.json();
+    const jsonFiles = files.filter(f => f.type === "file" && f.name.endsWith(".json"));
+
+    if (jsonFiles.length === 0) {
+      grid.innerHTML = `<div class="empty-state"><span>${t('noJson')}</span></div>`;
+      return;
+    }
+
+    const results = [];
+    await Promise.all(jsonFiles.map(async (file) => {
+      try {
+        const r = await fetch(file.download_url);
+        const content = await r.json();
+        if (Array.isArray(content)) results.push(...content);
+        else if (content && typeof content === "object") results.push(content);
+      } catch (e) { console.warn("Skip file:", file.name, e); }
+    }));
+
+    allScripts = results.filter(s =>
+      s && typeof s === "object" &&
+      typeof s.name === "string" && s.name.trim() !== "" &&
+      isValidCode(s.code)
+    );
+
+    render();
+  } catch (e) {
+    grid.innerHTML = `
+      <div class="error-box">
+        <strong>${t('loadError')}</strong><br>
+        ${e.message}
+      </div>`;
+  }
+}
+
+/* ============================================================
+   🔍 SEARCH & FILTER LOGIC
+   ============================================================ */
+function matchesSearch(script, query) {
+  if (!query) return true;
+  const q = query.toLowerCase().trim();
+  if (!q) return true;
+
+  const name = (script.name || "").toLowerCase();
+  const tags = (script.tags || []).map(t => String(t).toLowerCase());
+
+  const hit = (t) => t && (t.includes(q) || q.includes(t));
+  return hit(name) || tags.some(hit);
+}
+
+function norm(v, fallback) {
+  return (typeof v === "string" && v.trim() !== "") ? v : fallback;
+}
+
+function matchesFilters(script) {
+  const type   = norm(script.type,   "未確認");
+  const key    = norm(script.key,    "未確認");
+  const saturn = norm(script.saturn, "未確認");
+
+  if (filters.type   !== "All" && type   !== filters.type)   return false;
+  if (filters.key    !== "All" && key    !== filters.key)    return false;
+  
+  // Saturn Group Official Logic: If toggle is ON, only show "公式"
+  if (filters.saturnOnly && saturn !== "公式") return false;
+
+  return true;
+}
+
+/* ============================================================
+   🎨 RENDERING
+   ============================================================ */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getBadgeInfo(type, value) {
+  let label = value;
+  let cssClass = '';
+
+  if (type === 'type') {
+    if (value === '難読化') { cssClass = 'type-obfuscated'; label = t('obfuscated'); }
+    else if (value === 'オープンソースコード') { cssClass = 'type-opensource'; label = t('opensource'); }
+    else { cssClass = 'type-unverified'; label = t('unverified'); }
+  } else if (type === 'key') {
+    if (value === 'キーレス') { cssClass = 'key-keyless'; label = t('keyless'); }
+    else if (value === 'キーあり') { cssClass = 'key-required'; label = t('keyRequired'); }
+    else { cssClass = 'key-unknown'; label = t('unknown'); }
+  } else if (type === 'saturn') {
+    if (value === '公式') { 
+      cssClass = 'saturn-official'; 
+      label = t('official'); 
+    }
+    // Non-official badges are not rendered based on requirements
+  }
+
+  return { class: cssClass, label: label };
+}
+
+function render() {
+  const grid = document.getElementById("grid");
+
+  const filtered = allScripts.filter(s =>
+    matchesFilters(s) && matchesSearch(s, searchQuery)
+  );
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
+        </svg>
+        <span>${t('noResults')}</span>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((s, i) => {
+    const img    = s.image || CONFIG.defaultImage;
+    const typeVal   = norm(s.type,   "未確認");
+    const keyVal    = norm(s.key,    "未確認");
+    const saturnVal = norm(s.saturn, "未確認");
+
+    const typeInfo = getBadgeInfo('type', typeVal);
+    const keyInfo = getBadgeInfo('key', keyVal);
+    const saturnInfo = getBadgeInfo('saturn', saturnVal);
+
+    return `
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img class="card-img" src="${escapeHtml(img)}" alt="${escapeHtml(s.name)}"
+               onerror="this.onerror=null;this.src='${escapeHtml(CONFIG.defaultImage)}'">
+        </div>
+        <div class="card-body">
+          <div class="card-title">${escapeHtml(s.name)}</div>
+          
+          <div class="badges">
+            <span class="badge ${typeInfo.class}">${escapeHtml(typeInfo.label)}</span>
+            <span class="badge ${keyInfo.class}">${escapeHtml(keyInfo.label)}</span>
+            ${saturnVal === "公式" ? `
+              <span class="badge ${saturnInfo.class}">
+                <!-- Saturn Icon for Badge: Uses logo.png -->
+                <img src="logo.png" alt="Official" class="badge-logo" onerror="this.style.display='none'">
+                ${escapeHtml(saturnInfo.label)}
+              </span>` : ""}
+          </div>
+          
+          ${(s.tags && s.tags.length > 0) ? `
+          <div class="tags">
+            ${s.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}
+          </div>` : ''}
+          
+          <div class="code-preview">${escapeHtml(s.code)}</div>
+          
+          <div class="card-footer">
+            <button class="copy-btn" data-index="${i}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="btn-text">${t('copy')}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Attach events
+  grid.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const s = filtered[parseInt(btn.dataset.index, 10)];
+      copyCode(btn, s.code);
+    });
+  });
+}
+
+/* ============================================================
+   📋 CLIPBOARD
+   ============================================================ */
+function copyCode(btn, code) {
+  const textSpan = btn.querySelector('.btn-text');
+  const originalText = textSpan.textContent;
+  
+  const done = () => {
+    textSpan.textContent = t('copied');
+    btn.classList.add("copied");
+    setTimeout(() => {
+      textSpan.textContent = originalText;
+      btn.classList.remove("copied");
+    }, 2000);
+  };
+
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopy(code, done));
+  } else {
+    fallbackCopy(code, done);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); cb(); } catch (_) {}
+  document.body.removeChild(ta);
+}
+
+/* ============================================================
+   🎛️ EVENT LISTENERS
+   ============================================================ */
+document.getElementById("search").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  render();
+});
+
+// Standard Filter Buttons
+document.querySelectorAll(".filter-row").forEach(row => {
+  const axis = row.dataset.axis;
+  row.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      row.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filters[axis] = btn.dataset.value;
+      render();
+    });
+  });
+});
+
+// Saturn Group Toggle Switch
+document.getElementById("saturn-toggle").addEventListener("change", (e) => {
+  filters.saturnOnly = e.target.checked;
+  render();
+});
+
+// Initialize
+loadScripts();
+</script>
+
+</body>
+</html>
